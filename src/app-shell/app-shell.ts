@@ -3,9 +3,8 @@ import {withController} from '@snar/lit'
 import {html, type PropertyValues} from 'lit'
 import {withStyles} from 'lit-with-styles'
 import {customElement} from 'lit/decorators.js'
-import {unsafeSVG} from 'lit/directives/unsafe-svg.js'
 import {MaterialShellChild} from 'material-shell/MaterialShellChild'
-import {SVG_CHATGPT, SVG_LOGO} from '../assets/assets.js'
+import {SVG_CHATGPT} from '../assets/assets.js'
 import {availablePages} from '../constants.js'
 import {openSettingsDialog} from '../imports.js'
 import {store} from '../store.js'
@@ -43,27 +42,17 @@ export class AppShell extends MaterialShellChild {
 						<md-icon>${SVG_CHATGPT}</md-icon>
 					</md-icon-button>
 					<span slot="headline"
-						>${store.query
-							? html`<span class="text-bold">${store.query}</span>`
-							: html`<b class="text-(--md-sys-color-error)"
-									>Use ?q=... in the URL to unlock</b
-								>`}
+						>${
+							store.query
+								? html`<span class="text-bold">${store.query}</span>`
+								: html`<b class="text-(--md-sys-color-error)"
+										>Use ?q=... in the URL to unlock</b
+									>`
+						}
 					</span>
 				</md-list-item>
 
 				<div slot="actionItems" class="flex gap-3">
-					<!-- <md-icon-button -->
-					<!-- 	toggle -->
-					<!-- 	@click=${store.toggleAudio} -->
-					<!-- 	?selected=${store.audio} -->
-					<!-- > -->
-					<!-- 	<md-icon>volume_off</md-icon> -->
-					<!-- 	<md-icon slot="selected">volume_up</md-icon> -->
-					<!-- </md-icon-button> -->
-					<!-- <md-icon-button slot="actionItems" @click=${() =>
-						this._logout()}> -->
-					<!-- 	<md-icon>logout</md-icon> -->
-					<!-- </md-icon-button> -->
 					<md-icon-button @click=${openSettingsDialog}>
 						<md-icon>settings</md-icon>
 					</md-icon-button>

@@ -1,7 +1,6 @@
-import {cquerySelector} from 'html-vision'
-import {DEV} from './constants.js'
-import {getThemeStore, openSettingsDialog} from './imports.js'
 import {chatGptUrl} from '@vdegenne/links'
+import {$} from 'html-vision/queries.js'
+import {openSettingsDialog} from './imports.js'
 import {store} from './store.js'
 
 const inputNames = ['INPUT', 'TEXTAREA', 'MD-FILLED-TEXT-FIELD']
@@ -24,7 +23,7 @@ window.addEventListener('keypress', async (event: KeyboardEvent) => {
 		return
 	}
 
-	const button = cquerySelector(`[key="${event.key}"]`)
+	const button = $(`[key="${event.key}"]`)
 	if (button) {
 		button?.click()
 		return
