@@ -1,6 +1,7 @@
 import {chatGptUrl} from '@vdegenne/links'
 import {$} from 'html-vision/queries.js'
 import {openSettingsDialog} from './imports.js'
+import {getMainPage} from './pages/index.js'
 import {store} from './store.js'
 
 const inputNames = ['INPUT', 'TEXTAREA', 'MD-FILLED-TEXT-FIELD']
@@ -39,7 +40,11 @@ window.addEventListener('keypress', async (event: KeyboardEvent) => {
 	}
 })
 
-document.addEventListener('voice-recorder-submit', async (event: Event) => {
+window.addEventListener('voice-recorder-open', () => {
+	getMainPage()?.clearSelection()
+})
+
+window.addEventListener('voice-recorder-submit', async (event: Event) => {
 	let {input, mode} = ((event as CustomEvent).detail ?? {}) as {
 		input: string
 		mode: number
@@ -57,3 +62,13 @@ document.addEventListener('voice-recorder-submit', async (event: Event) => {
 // 		// event.preventDefault() // empêche le menu natif
 // 	}
 // })
+
+window.addEventListener(
+	'pointermove',
+	function () {
+		try {
+			getMainPage()!.gamepad = false
+		} catch {}
+	},
+	{passive: true},
+)

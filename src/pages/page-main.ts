@@ -40,7 +40,10 @@ declare global {
 export class PageMain extends PageElement {
 	@state() selectedQuestionId = -1
 
-	@property({type: Boolean, reflect: true}) gamepad = false
+	/**
+	 * We set true by default to avoid cursor selection on page load.
+	 */
+	@property({type: Boolean, reflect: true}) gamepad = true
 
 	@queryAll('md-list-item') itemElements!: MdListItem[]
 	@query('md-list-item[selected]') selectedItemElement!: MdListItem
@@ -145,6 +148,10 @@ export class PageMain extends PageElement {
 		if (!store.query) return
 		this.selectedItemElement?.dispatchEvent(new PointerEvent('pointerup'))
 		this.selectedItemElement?.click()
+	}
+
+	clearSelection() {
+		this.selectedQuestionId = -1
 	}
 }
 
