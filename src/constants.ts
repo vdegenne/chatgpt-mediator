@@ -55,5 +55,5 @@ export type SortingMethod = (typeof sortingMethods)[number]
 export const AI_SERVICES = [
 	{name: 'chatgpt', url: 'https://chatgpt.com/?prompt=%s'},
 	{name: 'google search', url: 'https://www.google.com/search?q=%s'},
-	{name: 'google AI mode', url: 'https://www.google.com/search?udm=50&q=%s'},
+	// {name: 'google AI mode', url: 'https://www.google.com/search?udm=50&q=%s'},
 ]

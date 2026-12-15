@@ -10,6 +10,7 @@ import {
 	state,
 } from 'lit/decorators.js'
 import {repeat} from 'lit/directives/repeat.js'
+import {AI_SERVICES} from '../constants.js'
 import {questionDialog} from '../dialogs/question-dialog.js'
 import '../question-value-element.js'
 import {store} from '../store.js'
@@ -49,9 +50,13 @@ export class PageMain extends PageElement {
 
 	render() {
 		const questions = store.getSortedQuestions()
+		const service = AI_SERVICES.find((s) => s.url === store.redirectionUrl)
 
 		return html`<!---->
 			<div class="px-12 py-5">
+				<div class="text-right px-4 pb-2 text-(--md-sys-color-outline)">
+					${service?.name ?? 'custom'}
+				</div>
 				<md-gb-list segmented>
 					${repeat(
 						questions,
