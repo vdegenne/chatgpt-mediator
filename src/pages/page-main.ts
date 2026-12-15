@@ -59,6 +59,7 @@ export class PageMain extends PageElement {
 						(question, i) => {
 							return html`
 								<md-gb-list-item
+									?disabled=${!store.query}
 									?inert="${!store.query}"
 									data-id="${question.created}"
 									?selected="${this.selectedQuestionId === question.created}"
