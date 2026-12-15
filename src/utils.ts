@@ -245,7 +245,6 @@ export function removeObjectKeys(arr: any, keys: string[]) {
 	}
 	return clone
 }
-import {unsafeHTML} from 'lit/directives/unsafe-html.js'
 
 export function formatQuestionValue(
 	value: string,

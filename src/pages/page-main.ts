@@ -1,6 +1,5 @@
-import {MdListItem} from '@material/web/list/list-item.js'
+import {type ListItemElement} from '@material/web/labs/gb/components/list/list-item-element.js'
 import {withController} from '@snar/lit'
-import {chatGptUrl} from '@vdegenne/links'
 import {css, html} from 'lit'
 import {withStyles} from 'lit-with-styles'
 import {
@@ -12,8 +11,8 @@ import {
 } from 'lit/decorators.js'
 import {repeat} from 'lit/directives/repeat.js'
 import {questionDialog} from '../dialogs/question-dialog.js'
+import '../question-value-element.js'
 import {store} from '../store.js'
-import {formatQuestionValue} from '../utils.js'
 import {PageElement} from './PageElement.js'
 
 declare global {
@@ -27,14 +26,14 @@ declare global {
 @withStyles(css`
 	:host {
 	}
-	:host([gamepad]) md-list-item {
-		--md-ripple-hover-color: transparent;
+	:host([gamepad]) md-gb-list-item {
+		/*--md-ripple-hover-color: transparent;*/
 	}
-	md-list-item[selected] {
-		background-color: var(--md-sys-color-surface-container-highest);
+	md-gb-list-item[selected] {
+		/*background-color: var(--md-sys-color-surface-container-highest);*/
 	}
-	md-list-item[inert] {
-		opacity: 0.4;
+	md-gb-list-item[inert] {
+		/*opacity: 0.4;*/
 	}
 `)
 export class PageMain extends PageElement {
@@ -45,68 +44,67 @@ export class PageMain extends PageElement {
 	 */
 	@property({type: Boolean, reflect: true}) gamepad = true
 
-	@queryAll('md-list-item') itemElements!: MdListItem[]
-	@query('md-list-item[selected]') selectedItemElement!: MdListItem
+	@queryAll('md-gb-list-item') itemElements!: ListItemElement[]
+	@query('md-gb-list-item[selected]') selectedItemElement!: ListItemElement
 
 	render() {
 		const questions = store.getSortedQuestions()
 
 		return html`<!---->
-			<md-list class="p-0">
-				${repeat(
-					questions,
-					(q) => q.created,
-					(question, i) => {
-						const query =
-							store.query.length > 20
-								? store.query.slice(0, 20) + '...'
-								: store.query
-						return html`<!-- -->
-							<md-divider></md-divider>
-							<md-list-item
-								?inert="${!store.query}"
-								data-id="${question.created}"
-								?selected="${this.selectedQuestionId === question.created}"
-								href="${chatGptUrl(
-									question.value.replaceAll('%s', `${store.query}`),
-								)}"
-								@pointerup="${async (event: PointerEvent) => {
-									if (event.button === 2) {
-										event.preventDefault()
-										try {
-											await questionDialog(question)
-										} catch {
-											// canceled
+			<div class="p-12">
+				<md-gb-list segmented>
+					${repeat(
+						questions,
+						(q) => q.created,
+						(question, i) => {
+							return html`
+								<md-gb-list-item
+									?inert="${!store.query}"
+									data-id="${question.created}"
+									?selected="${this.selectedQuestionId === question.created}"
+									@pointerup="${async (event: PointerEvent) => {
+										if (event.button === 2) {
+											event.preventDefault()
+											try {
+												await questionDialog(question)
+											} catch {
+												// canceled
+											}
+										} else if (event.button === 0 && store.query) {
+											store.incrementWeight(question)
+											const formedQuestion = question.value.replaceAll(
+												'%s',
+												`${store.query}`,
+											)
+											const url = store.redirectionUrl
+											window.location.href = url?.replace(
+												'%s',
+												encodeURIComponent(formedQuestion),
+											)
 										}
-									} else if (event.button === 0) {
-										store.incrementWeight(question)
-									}
-								}}"
-							>
-								<div
-									slot="start"
-									class="text-xs text-(--md-sys-color-outline-variant)"
+									}}"
 								>
-									${i}
-								</div>
-								<div slot="headline">
-									<!-- ${formatQuestionValue(question.value, '●')} -->
-									${formatQuestionValue(
-										question.value,
-										`<span class="border border-(--md-sys-color-primary) rounded-sm px-1 text-(--md-sys-color-primary)">${query}</span>`,
-										// `<md-assist-chip class="" inert>${query}</md-assist-chip>`,
-									)}
-								</div>
+									<div
+										slot="leading"
+										class="text-xs text-(--md-sys-color-outline-variant)"
+									>
+										${i}
+									</div>
+									<question-value-element
+										question=${question.value}
+									></question-value-element>
 
-								<div slot="end">${question.weight}</div>
-							</md-list-item>
-							<!-- -->`
-					},
-				)}
-				<md-divider></md-divider>
-			</md-list>
+									<div slot="trailing-text">
+										${store.sortingMethod === 'Temporary weight' ? question.temporaryWeight : question.weight}
+									</div>
+								</md-gb-list-item>
+							`
+						},
+					)}
+				</md-gb-list>
+			</div>
 
-			<md-fab
+			<md-gb-fab
 				class="fixed bottom-5 right-5"
 				@click=${async () => {
 					try {
@@ -114,8 +112,8 @@ export class PageMain extends PageElement {
 					} catch (err) {}
 				}}
 			>
-				<md-icon slot="icon">add</md-icon>
-			</md-fab>
+				<md-gb-icon>add</md-gb-icon>
+			</md-gb-fab>
 			<!----> `
 	}
 

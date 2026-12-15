@@ -1,36 +1,50 @@
-import {html, type TemplateResult} from 'lit';
-import {Dialog} from './dialogs.js';
+import {html, TemplateResult} from 'lit'
+import {Dialog} from './dialogs.js'
 
-export function confirmDialog(message: string | TemplateResult) {
-	return new Promise<void>((resolve, reject) => {
+/**
+ * @example
+ * const confirm = await spawnConfirmDialog()
+ * const ok = await confirm({ content: 'This will delete the element', error: true })
+ * if (ok) {
+ *   // Proceed
+ * }
+ */
+export function confirmDialog({
+	content,
+	headline = 'Are you sure?',
+	confirmLabel = 'Accept',
+	error = false,
+}: {
+	content: string | TemplateResult
+	headline?: string
+	confirmLabel?: string
+	error?: boolean
+}) {
+	return new Promise<boolean>((resolve) => {
 		new Dialog(
-			'Are you sure',
-			message,
-			// () => message
-			// 	html`<!-- -->
-			// 		${message}
-			// 		<!-- -->`,
+			headline,
+			html`<!---->
+				${content}
+				<!---->`,
 			{
 				closeButton: undefined,
-				actions(dialog) {
-					return html`<!-- -->
-						<md-text-button
-							@click=${() => {
-								reject();
-								dialog.close();
-							}}
-							>Cancel</md-text-button
+
+				actions() {
+					return html`<!---->
+						<md-gb-button @click="${() => resolve(false)}" close>
+							Cancel
+						</md-gb-button>
+						<md-gb-button
+							color="tonal"
+							?error="${error}"
+							@click="${() => resolve(true)}"
+							close
 						>
-						<md-filled-button
-							@click=${() => {
-								resolve();
-								dialog.close();
-							}}
-							>Ok</md-filled-button
-						>
-						<!-- -->`;
+							${confirmLabel}
+						</md-gb-button>
+						<!---->`
 				},
 			},
-		);
-	});
+		)
+	})
 }

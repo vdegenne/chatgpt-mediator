@@ -41,7 +41,8 @@ window.addEventListener('keypress', async (event: KeyboardEvent) => {
 })
 
 window.addEventListener('voice-recorder-open', () => {
-	getMainPage()?.clearSelection()
+	getMainPage().clearSelection()
+	getMainPage().gamepad = true
 })
 
 window.addEventListener('voice-recorder-submit', async (event: Event) => {

@@ -5,7 +5,7 @@
 	flex-direction: column;
 }
 
-[slot='navigationIcon'] md-icon-button {
+[slot='navigationIcon'] md-gb-icon-button {
 	--md-icon-button-icon-size: 30px;
 }
 [slot='title'] {

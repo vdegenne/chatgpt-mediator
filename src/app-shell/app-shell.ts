@@ -24,45 +24,29 @@ declare global {
 @withController(store)
 export class AppShell extends MaterialShellChild {
 	render() {
-		return html`<!-- -->
-			<mwc-top-app-bar
-				?dense=${false}
-				style="--mdc-theme-primary:var(--md-sys-color-surface-container-highest, transparent);--mdc-theme-on-primary:var(--md-sys-color-on-surface)"
-			>
-				<md-list-item
-					slot="title"
-					class="--ml-[-20px] ml-2"
-					slot="navigationIcon"
+		return html`
+			<md-gb-app-bar>
+				<md-gb-icon-button slot="leading"
+					><md-gb-icon>${SVG_CHATGPT}</md-gb-icon></md-gb-icon-button
 				>
-					<md-icon-button
-						slot="start"
-						style="--md-icon-button-icon-size:32px;"
-						inert
-					>
-						<md-icon>${SVG_CHATGPT}</md-icon>
-					</md-icon-button>
-					<span slot="headline"
-						>${
-							store.query
-								? html`<span class="text-bold">${store.query}</span>`
-								: html`<b class="text-(--md-sys-color-error)"
-										>Use ?q=... in the URL to unlock</b
-									>`
-						}
-					</span>
-				</md-list-item>
+				<span>
+					${
+						store.query
+							? html`<span class="text-bold">${store.query}</span>`
+							: html`<b class="text-(--md-sys-color-error)"
+									>Use ?q=... in the URL to unlock</b
+								>`
+					}
+				</span>
 
-				<div slot="actionItems" class="flex gap-3">
-					<md-icon-button @click=${openSettingsDialog}>
-						<md-icon>settings</md-icon>
-					</md-icon-button>
-				</div>
-				<div>
-					<page-main ?active=${store.page === 'main'}></page-main>
-					<page-404 ?active=${!availablePages.includes(store.page)}></page-404>
-				</div>
-			</mwc-top-app-bar>
-			<!-- -->`
+				<md-gb-icon-button slot="trailing" @click=${openSettingsDialog}>
+					<md-gb-icon>settings</md-gb-icon>
+				</md-gb-icon-button>
+			</md-gb-app-bar>
+
+			<page-main ?active=${store.page === 'main'}></page-main>
+			<page-404 ?active=${!availablePages.includes(store.page)}></page-404>
+		`
 	}
 
 	protected firstUpdated(_changedProperties: PropertyValues): void {

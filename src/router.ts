@@ -1,9 +1,9 @@
-import {Hash, Router} from '@vdegenne/router'
-// import {Page} from './pages/index.js'
-import {store} from './store.js'
 import {Logger} from '@vdegenne/debug'
+import {Hash, Router} from '@vdegenne/router'
 import chalk from 'chalk'
 import {Page} from './pages/index.js'
+import {store} from './store.js'
+// import {Page} from './pages/index.js'
 
 export const hash = new Hash<{fspath: string}>()
 const logger = new Logger({
@@ -12,7 +12,14 @@ const logger = new Logger({
 	},
 })
 
-export const router = new Router(async ({location, parts}) => {
+const locationChangedCallback = async ({
+	location,
+	parts,
+}: {
+	location: Location
+	event: Event | null
+	parts: Readonly<string[]>
+}): Promise<void> => {
 	logger.log('Location has changed')
 	await store.updateComplete
 	hash.reflectHashToParams()
@@ -29,4 +36,8 @@ export const router = new Router(async ({location, parts}) => {
 	if (params.has('q')) {
 		store.query = params.get('q')!.trim()
 	}
+}
+
+export const router = new Router(locationChangedCallback, {
+	handlePageShow: false,
 })

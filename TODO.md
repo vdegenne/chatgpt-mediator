@@ -1,0 +1,1 @@
+- Remove "Delete" directly from the edit dialog.

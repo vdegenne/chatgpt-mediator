@@ -7,4 +7,5 @@ export class Question
 	@state() created = -1
 	@state() value = ''
 	@state() weight = 1
+	@state() temporaryWeight = 0
 }

@@ -7,6 +7,7 @@ declare global {
 			created: number
 			value: string
 			weight: number
+			temporaryWeight?: number
 		}
 	}
 }

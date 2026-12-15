@@ -3,8 +3,8 @@ import {MGamepad, MiniGamepad, Mode} from '@vdegenne/mini-gamepad'
 import {Repeater} from '@vdegenne/mini-gamepad/repeater.js'
 import {state} from 'lit/decorators.js'
 import {getMainPage} from './pages/index.js'
+import {toast} from './snackbar.js'
 import {store} from './store.js'
-import toast from 'toastit'
 import {copyToClipboard} from './utils.js'
 
 const upRepeater = new Repeater({

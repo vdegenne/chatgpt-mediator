@@ -1,7 +1,11 @@
 import {PropertyValues, ReactiveController, state} from '@snar/lit'
-import {FormBuilder} from '@vdegenne/forms/FormBuilder.js'
 import {saveToLocalStorage} from 'snar-save-to-local-storage'
-import {availablePages, defaultQuestions, SortingMethod} from './constants.js'
+import {
+	AI_SERVICES,
+	availablePages,
+	defaultQuestions,
+	SortingMethod,
+} from './constants.js'
 import {Page} from './pages/index.js'
 
 @saveToLocalStorage('chatgpt-mediator:store')
@@ -13,7 +17,7 @@ export class AppStore extends ReactiveController {
 
 	@state() sortingMethod: SortingMethod = 'Creation date'
 
-	F = new FormBuilder(this)
+	@state() redirectionUrl = AI_SERVICES[0]!.url
 
 	getSortedQuestions() {
 		return this.questions.sort((q1, q2) => {
@@ -22,6 +26,8 @@ export class AppStore extends ReactiveController {
 					return q2.created - q1.created
 				case 'Weight':
 					return q2.weight - q1.weight
+				case 'Temporary weight':
+					return (q2.temporaryWeight ?? 0) - (q1.temporaryWeight ?? 0)
 			}
 		})
 	}
@@ -81,6 +87,14 @@ export class AppStore extends ReactiveController {
 
 	incrementWeight(question: medchat.QuestionInterface) {
 		question.weight++
+		question.temporaryWeight = (question.temporaryWeight ?? 0) + 1
+		this.questions = [...this.questions]
+	}
+
+	resetTemporaryWeights() {
+		this.questions.forEach((question) => {
+			question.temporaryWeight = 0
+		})
 		this.questions = [...this.questions]
 	}
 }

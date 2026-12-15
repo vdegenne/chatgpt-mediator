@@ -1,8 +1,7 @@
-import {FormBuilder} from '@vdegenne/forms/FormBuilder.js'
 import {html} from 'lit'
-import toast from 'toastit'
-import '../material/dialog-patch.js'
+import {TEXTAREA} from '../forms/components/text-field.js'
 import {Question} from '../objects/Question.js'
+import {toast} from '../snackbar.js'
 import {store} from '../store.js'
 import {confirmDialog} from './confirm.js'
 import {Dialog} from './dialogs.js'
@@ -31,8 +30,6 @@ export function questionDialog(
 			ctrl = new Question()
 		}
 
-		const F = new FormBuilder(ctrl)
-
 		async function submit() {
 			if (ctrl.value) {
 				const jsoned = ctrl.toJSON()
@@ -58,7 +55,7 @@ export function questionDialog(
 		async function deleteQuestion() {
 			if (type === 'Update' && objectId !== undefined) {
 				try {
-					await confirmDialog('This action is irreversible')
+					await confirmDialog({content: 'This action is irreversible'})
 					await store.deleteQuestion(ctrl.toJSON())
 					dialog.close()
 					toast('Question was deleted')
@@ -73,13 +70,11 @@ export function questionDialog(
 		}
 
 		const dialog = new Dialog(
-			'Comment',
+			'Question',
 			() =>
 				html`<!-- -->
 					<div class="flex flex-col">
-						${F.TEXTAREA('content', 'value', {
-							autofocus: true,
-							rows: 10,
+						${TEXTAREA('', ctrl, 'value', {
 							supportingText: 'Use %s for as the input placeholder',
 						})}
 					</div>
@@ -87,17 +82,25 @@ export function questionDialog(
 			{
 				ctrl,
 				closeButton: undefined,
+				width: 700,
 				actions: () =>
 					html`<!-- -->
-						<md-filled-tonal-button error @click=${deleteQuestion}>
-							<md-icon slot="icon">delete</md-icon>
-							Delete
-						</md-filled-tonal-button>
-						<md-text-button close>Close</md-text-button>
-						<md-filled-tonal-button
+						${
+							question
+								? html`<!---->
+										<md-gb-button color="tonal" error @click=${deleteQuestion}>
+											<md-gb-icon>delete</md-gb-icon>
+											Delete
+										</md-gb-button>
+										<!---->`
+								: null
+						}
+						<md-gb-button close>Close</md-gb-button>
+						<md-gb-button
+							color="tonal"
 							?disabled="${!ctrl.value}"
 							@click="${submit}"
-							>${type}</md-filled-tonal-button
+							>${type}</md-gb-button
 						>
 						<!-- -->`,
 			},
