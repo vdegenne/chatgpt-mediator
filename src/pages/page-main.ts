@@ -51,7 +51,7 @@ export class PageMain extends PageElement {
 		const questions = store.getSortedQuestions()
 
 		return html`<!---->
-			<div class="p-12">
+			<div class="px-12 py-5">
 				<md-gb-list segmented>
 					${repeat(
 						questions,
@@ -60,7 +60,7 @@ export class PageMain extends PageElement {
 							return html`
 								<md-gb-list-item
 									?disabled=${!store.query}
-									?inert="${!store.query}"
+									?static="${this.gamepad}"
 									data-id="${question.created}"
 									?selected="${this.selectedQuestionId === question.created}"
 									@pointerup="${async (event: PointerEvent) => {
@@ -73,15 +73,7 @@ export class PageMain extends PageElement {
 											}
 										} else if (event.button === 0 && store.query) {
 											store.incrementWeight(question)
-											const formedQuestion = question.value.replaceAll(
-												'%s',
-												`${store.query}`,
-											)
-											const url = store.redirectionUrl
-											window.location.href = url?.replace(
-												'%s',
-												encodeURIComponent(formedQuestion),
-											)
+											this.visitLink(question.value)
 										}
 									}}"
 								>
@@ -151,6 +143,15 @@ export class PageMain extends PageElement {
 
 	clearSelection() {
 		this.selectedQuestionId = -1
+	}
+
+	visitLink(question: string) {
+		const formedQuestion = question.replaceAll('%s', `${store.query}`)
+		const url = store.redirectionUrl
+		window.location.href = url?.replace(
+			'%s',
+			encodeURIComponent(formedQuestion),
+		)
 	}
 }
 

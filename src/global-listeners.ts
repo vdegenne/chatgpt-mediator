@@ -1,4 +1,3 @@
-import {chatGptUrl} from '@vdegenne/links'
 import {$} from 'html-vision/queries.js'
 import {openSettingsDialog} from './imports.js'
 import {getMainPage} from './pages/index.js'
@@ -52,7 +51,7 @@ window.addEventListener('voice-recorder-submit', async (event: Event) => {
 	}
 	input = input.trim().replace(/\s+/g, ' ').toLowerCase()
 	if (input && mode === 0 && store.query) {
-		window.location.href = chatGptUrl(`${input} ${store.query} ?`)
+		getMainPage()!.visitLink(`${input} ${store.query} ?`)
 	}
 })
 

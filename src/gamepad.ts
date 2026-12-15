@@ -2,10 +2,11 @@ import {ReactiveController} from '@snar/lit'
 import {MGamepad, MiniGamepad, Mode} from '@vdegenne/mini-gamepad'
 import {Repeater} from '@vdegenne/mini-gamepad/repeater.js'
 import {state} from 'lit/decorators.js'
+import {AI_SERVICES} from './constants.js'
 import {getMainPage} from './pages/index.js'
 import {toast} from './snackbar.js'
 import {store} from './store.js'
-import {copyToClipboard} from './utils.js'
+import {copyToClipboard, cycleThroughValues} from './utils.js'
 
 const upRepeater = new Repeater({
 	action(mode) {
@@ -203,6 +204,35 @@ class GamepadController extends ReactiveController {
 				switch (mode) {
 					case Mode.NORMAL:
 						break
+				}
+			})
+
+			gamepad.for(map.R1).before(({mode}) => {
+				switch (mode) {
+					case Mode.NORMAL:
+						cycleThroughValues({
+							values: [
+								...AI_SERVICES.map((s) => s.url),
+								...(store.customRedirectionUrl
+									? [store.customRedirectionUrl]
+									: []),
+							],
+							current: store.redirectionUrl,
+							next(value) {
+								const service = AI_SERVICES.find((s) => s.url === value)
+								if (service) {
+									toast(service.name)
+									store.redirectionUrl = service.url
+								} else {
+									toast('Custom URL')
+									store.redirectionUrl = store.customRedirectionUrl
+								}
+							},
+						})
+						break
+					case Mode.PRIMARY:
+					case Mode.SECONDARY:
+					case Mode.TERTIARY:
 				}
 			})
 		})

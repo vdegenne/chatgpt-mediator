@@ -1,3 +1,4 @@
+import {unsafeHTML} from 'lit/directives/unsafe-html.js'
 import {type PropertyValues} from 'snar'
 // import {toast} from 'toastit'
 
@@ -259,4 +260,29 @@ export function formatQuestionValue(
 			// `<md-suggestion-chip>${placeHolderTransform}</md-suggestion-chip>`,
 		),
 	)
+}
+
+type CycleThroughValuesOptions<T> = {
+	values: readonly T[]
+	current: T
+	next(value: T | undefined): void
+}
+
+/**
+ * Cycles to the next value in the list, wrapping around to the first value.
+ * Calls next(undefined) if the list is empty or the current value isn't found.
+ */
+export function cycleThroughValues<T>({
+	values,
+	current,
+	next,
+}: CycleThroughValuesOptions<T>): void {
+	if (values.length === 0) {
+		next(undefined)
+		return
+	}
+
+	const index = values.indexOf(current)
+
+	next(index === -1 ? undefined : values[(index + 1) % values.length])
 }

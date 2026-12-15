@@ -38,6 +38,7 @@ export class SettingsDialog extends LitElement {
 								(service) => html`
 									<md-gb-chip
 										@click="${() => (store.redirectionUrl = service.url)}"
+										?disabled="${service.url === store.redirectionUrl}"
 									>
 										${service.name}
 									</md-gb-chip>

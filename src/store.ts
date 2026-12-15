@@ -18,6 +18,7 @@ export class AppStore extends ReactiveController {
 	@state() sortingMethod: SortingMethod = 'Creation date'
 
 	@state() redirectionUrl = AI_SERVICES[0]!.url
+	@state() customRedirectionUrl = ''
 
 	getSortedQuestions() {
 		return this.questions.sort((q1, q2) => {
@@ -48,6 +49,12 @@ export class AppStore extends ReactiveController {
 					console.log(`Page ${page} loaded.`)
 				})
 				.catch(() => {})
+		}
+
+		if (changed.has('redirectionUrl')) {
+			if (!AI_SERVICES.some((s) => s.url === this.redirectionUrl)) {
+				this.customRedirectionUrl = this.redirectionUrl
+			}
 		}
 	}
 
