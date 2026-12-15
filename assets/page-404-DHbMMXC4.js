@@ -1,0 +1,1 @@
+import{gt as e,ot as t,rt as n,st as r,ut as i,vt as a,y as o}from"./index-Cdd0pRym.js";import{t as s}from"./PageElement-D9uGhut-.js";var c=class extends s{render(){return e`404 NOT FOUND`}};c=t([n(`page-404`),r(o),i(a``)],c);export{c as Page404};
